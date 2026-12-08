@@ -36,11 +36,43 @@ Step 5: **Security Foundation
 The security of RSA relies on the difficulty of factoring large numbers; thus, choosing sufficiently large prime numbers for \( p \) and \( q \) is crucial for security.
 
 ## Program:
+```
+#include <stdio.h>
+
+int main()
+{
+    int p = 3, q = 11;
+    int n, phi, e = 3, d = 7;
+    int msg, encrypted, decrypted;
+
+    n = p * q;
+    phi = (p - 1) * (q - 1);
+
+    printf("Enter a message (number): ");
+    scanf("%d", &msg);
+
+    encrypted = 1;
+    for (int i = 0; i < e; i++)
+        encrypted = (encrypted * msg) % n;
+
+    decrypted = 1;
+    for (int i = 0; i < d; i++)
+        decrypted = (decrypted * encrypted) % n;
+
+    printf("Public Key: (%d, %d)\n", e, n);
+    printf("Private Key: (%d, %d)\n", d, n);
+    printf("Encrypted message: %d\n", encrypted);
+    printf("Decrypted message: %d\n", decrypted);
+
+    return 0;
+}
+```
 
 
 
 
 ## Output:
+<img width="494" height="221" alt="image" src="https://github.com/user-attachments/assets/2e7f0f14-c8cc-4938-b83e-58134e75db51" />
 
 
 
